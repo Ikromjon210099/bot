@@ -1,0 +1,38 @@
+
+import asyncio
+from aiogram import Bot, Dispatcher
+from aiogram.types import Message
+from aiogram.filters import CommandStart
+
+TOKEN = "8655302218:AAE1sPJYeogDVcAf9VS43hf1KY-RWEukjJY"
+GROUP_ID = -1004307202041
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher()
+
+
+@dp.message(CommandStart())
+async def start(message: Message):
+    await message.answer("Ism kirit;   ")
+
+
+@dp.message()
+async def ismkirit(message: Message):
+
+    name = message.text
+
+    await bot.send_message(
+        chat_id=GROUP_ID,
+        text=f"qoshilgan ismlar\nISM: {name}"
+    )
+
+    await message.answer(
+        f"{name} ismi guurhga yuborildi"
+    )
+
+
+async def main():
+    await dp.start_polling(bot)
+
+
+asyncio.run(main())
